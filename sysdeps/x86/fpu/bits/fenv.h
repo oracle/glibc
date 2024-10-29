@@ -132,7 +132,7 @@ __NTH (__feraiseexcept_invalid_divbyzero (int __excepts))
       float __f = 0.0;
 
 # ifdef __SSE_MATH__
-      __asm__ __volatile__ ("divss %0, %0 " : : "x" (__f));
+      __asm__ __volatile__ ("divss %0, %0 " : "+x" (__f));
 # else
       __asm__ __volatile__ ("fdiv %%st, %%st(0); fwait"
 			    : "=t" (__f) : "0" (__f));
@@ -145,7 +145,7 @@ __NTH (__feraiseexcept_invalid_divbyzero (int __excepts))
       float __g = 0.0;
 
 # ifdef __SSE_MATH__
-      __asm__ __volatile__ ("divss %1, %0" : : "x" (__f), "x" (__g));
+      __asm__ __volatile__ ("divss %1, %0" : "+x" (__f) : "x" (__g));
 # else
       __asm__ __volatile__ ("fdivp %%st, %%st(1); fwait"
 			    : "=t" (__f) : "0" (__f), "u" (__g) : "st(1)");

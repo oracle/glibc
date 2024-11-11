@@ -19,6 +19,13 @@
 #include <dl-diagnostics.h>
 #include <ldsodefs.h>
 
+#include <assert.h>
+#include <unistd.h>
+#include <cpu-features.h>
+#include <cpuid.h>
+#include <dl-cacheinfo.h>
+#include <cacheinfo.h>
+
 static void
 print_cpu_features_value (const char *label, uint64_t value)
 {
@@ -81,19 +88,21 @@ _dl_diagnostics_cpu (void)
 #include "cpu-features-preferred_feature_index_1.def"
 #undef BIT
 
+  /* The cache information variables are only used for diagnostics and
+     are not initialized during startup.  The values used at run time
+     are only in libc.so.6.  */
+  init_cacheinfo ();
+
   print_cpu_features_value ("xsave_state_size",
                             cpu_features->xsave_state_size);
   print_cpu_features_value ("xsave_state_full_size",
                             cpu_features->xsave_state_full_size);
-  print_cpu_features_value ("data_cache_size", cpu_features->data_cache_size);
-  print_cpu_features_value ("shared_cache_size",
-                            cpu_features->shared_cache_size);
+  print_cpu_features_value ("data_cache_size", __x86_data_cache_size);
+  print_cpu_features_value ("shared_cache_size",  __x86_shared_cache_size);
   print_cpu_features_value ("non_temporal_threshold",
-                            cpu_features->non_temporal_threshold);
-  print_cpu_features_value ("rep_movsb_threshold",
-                            cpu_features->rep_movsb_threshold);
-  print_cpu_features_value ("rep_stosb_threshold",
-                            cpu_features->rep_stosb_threshold);
+                            __x86_shared_non_temporal_threshold);
+  print_cpu_features_value ("rep_movsb_threshold", __x86_rep_movsb_threshold);
+  print_cpu_features_value ("rep_stosb_threshold", __x86_rep_stosb_threshold);
   _Static_assert (offsetof (struct cpu_features, rep_stosb_threshold)
                   + sizeof (cpu_features->rep_stosb_threshold)
                   == sizeof (*cpu_features),

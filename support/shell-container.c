@@ -182,15 +182,15 @@ sleep_func (char **argv)
       return 1;
     }
   char *endptr = NULL;
-  long sec = strtol (argv[0], &endptr, 0);
+  double sec = strtod (argv[0], &endptr);
   if (endptr == argv[0] || errno == ERANGE || sec < 0)
     {
       fprintf (stderr, "sleep: invalid time interval '%s'\n", argv[0]);
       return 1;
     }
-  if (sleep (sec) < 0)
+  if (usleep ((useconds_t)(sec * 1000000.0)) < 0)
     {
-      fprintf (stderr, "sleep: failed to nanosleep\n");
+      fprintf (stderr, "sleep: failed to usleep: %s\n", strerror (errno));
       return 1;
     }
   return 0;

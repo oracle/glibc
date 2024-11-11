@@ -173,10 +173,10 @@ do_test (void)
   {
     pthread_t long_sleep_thread = xpthread_create (NULL,
                                                    sleep_and_check_sigchld,
-                                                   &(double) { 2 });
+                                                   &(double) { 0.2 });
     pthread_t short_sleep_thread = xpthread_create (NULL,
                                                     sleep_and_check_sigchld,
-                                                    &(double) { 1 });
+                                                    &(double) { 0.1 });
     xpthread_join (short_sleep_thread);
     xpthread_join (long_sleep_thread);
   }

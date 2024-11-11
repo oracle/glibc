@@ -28,3 +28,6 @@
 # Tunables added in RHEL 8.9.0
 @order glibc.gmon.minarcs
 @order glibc.gmon.maxarcs
+
+# Tunables added in OL 8
+@order glibc.pthread.mutex_spin_count

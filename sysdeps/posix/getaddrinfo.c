@@ -777,7 +777,14 @@ gaih_inet (const char *name, const struct gaih_service *service,
 	  res_ctx = __resolv_context_get ();
 	  res_enable_inet6 = __resolv_context_disable_inet6 (res_ctx);
 	  if (res_ctx == NULL)
-	    no_more = 1;
+	    {
+	      if (errno == ENOMEM)
+		{
+		  result = -EAI_MEMORY;
+		  goto free_and_return;
+		}
+	      no_more = 1;
+	    }
 
 	  while (!no_more)
 	    {

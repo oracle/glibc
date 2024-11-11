@@ -65,7 +65,8 @@ xtests			= bug-erange
 
 tests-container = \
 			  tst-nss-db-endpwent \
-			  tst-nss-db-endgrent
+			  tst-nss-db-endgrent \
+			  tst-nss-gai-actions
 
 # Tests which need libdl
 ifeq (yes,$(build-shared))

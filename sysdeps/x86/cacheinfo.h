@@ -441,6 +441,12 @@ init_cacheinfo (void)
       rep_movsb_threshold = 2048 * (16 / 16);
       minimum_rep_movsb_threshold = 16 * 8;
     }
+
+  /* NB: The default REP MOVSB threshold is 2112 on processors with fast
+     short REP MOVSB (FSRM).  */
+  if (CPU_FEATURE_USABLE_P (cpu_features, FSRM))
+    rep_movsb_threshold = 2112;
+
   if (cpu_features->rep_movsb_threshold > minimum_rep_movsb_threshold)
     __x86_rep_movsb_threshold = cpu_features->rep_movsb_threshold;
   else

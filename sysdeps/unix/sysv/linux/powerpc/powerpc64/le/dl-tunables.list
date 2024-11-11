@@ -24,3 +24,7 @@
 
 # Tunables added in RHEL 8.8.0
 @order glibc.rtld.dynamic_sort
+
+# Tunables added in RHEL 8.9.0
+@order glibc.gmon.minarcs
+@order glibc.gmon.maxarcs

@@ -111,6 +111,7 @@ tests		:= test-errno tstgetopt testfnm runtests runptests \
 		   tst-sched_getaffinity \
 		   tst-cpuset-dynamic \
 		   tst-cpuset-static \
+		   tst-regcomp-bracket-free \
 
 
 # Test for the glob symbol version that was replaced in glibc 2.27.

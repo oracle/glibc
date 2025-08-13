@@ -28,3 +28,4 @@
 @order glibc.cpu.hwcaps
 @order glibc.gmon.minarcs
 @order glibc.gmon.maxarcs
+@order glibc.pthread.stack_hugetlb

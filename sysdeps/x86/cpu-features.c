@@ -86,6 +86,9 @@ extern void TUNABLE_CALLBACK (set_x86_shstk) (tunable_val_t *)
 
 unsigned long int _dl_x86_features_tlsdesc_state_size;
 
+unsigned long int __rtld_global_ro_memset_non_temporal_threshold;
+rtld_hidden_def (__rtld_global_ro_memset_non_temporal_threshold)
+
 static void
 update_active (struct cpu_features *cpu_features)
 {

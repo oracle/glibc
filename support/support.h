@@ -233,6 +233,15 @@ extern void arc4random_buf (void *__buf, size_t __size)
 extern uint32_t arc4random_uniform (__uint32_t __upper_bound)
      __THROW __wur;
 
+/* If invoked with a true argument, it instructs the supervising
+   process to ignore unexpected termination of the test process,
+   likely due to an OOM error.  (This can theoretically mask other
+   test errors, so it should be used sparingly.)
+
+   If invoked with a false argument, the default behavior is restored,
+   and OOM-induced errors result in test failure.  */
+void support_accept_oom (bool);
+
 __END_DECLS
 
 #endif /* SUPPORT_H */

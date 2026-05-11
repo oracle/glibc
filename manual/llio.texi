@@ -1647,6 +1647,15 @@ The @code{MAP_HUGETLB} flag is specific to Linux.
 @c user programs (and I don't understand the last two).  MAP_LOCKED does
 @c not appear to be implemented.
 
+@item MAP_DROPPABLE
+Request the page to be never written out to swap, it will be zeroed
+under memory pressure (so kernel can just drop the page), it is inherited
+by fork, it is not counted against @code{mlock} budget, and if there is
+not enough memory to service a page fault there is no fatal error (so no
+signal is sent).
+
+The @code{MAP_DROPPABLE} flag is specific to Linux.
+
 @end vtable
 
 @code{mmap} returns the address of the new mapping, or

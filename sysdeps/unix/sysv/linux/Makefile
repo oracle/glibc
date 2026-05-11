@@ -232,6 +232,7 @@ tests += \
   tst-quota \
   tst-rlimit-infinity \
   tst-sched_setattr \
+  tst-sched_setattr-thread \
   tst-scm_rights \
   tst-sigtimedwait \
   tst-sync_file_range \

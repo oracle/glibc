@@ -35,6 +35,7 @@ tests := \
   tst-accept4 \
   tst-cmsghdr \
   tst-connect \
+  tst-shutdown \
   tst-sockopt \
   # tests
 

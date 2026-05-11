@@ -248,8 +248,8 @@ reorder-end
 END LC_COLLATE
 
 LC_MONETARY
-int_curr_symbol           "BGN "
-currency_symbol           "<U043B><U0432>."
+int_curr_symbol           "EUR "
+currency_symbol           "<U20AC>"
 mon_decimal_point         ","
 mon_thousands_sep         "<U202F>"
 mon_grouping              3;3

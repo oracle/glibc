@@ -442,6 +442,7 @@ tests += \
   tst-initorder \
   tst-initorder2 \
   tst-latepthread \
+  tst-ld_profile \
   tst-main1 \
   tst-nodelete2 \
   tst-nodelete-dlclose \

@@ -1,6 +1,7 @@
 ld {
   GLIBC_PRIVATE {
     _dl_x86_get_cpu_features;
+    __rtld_global_ro_memset_non_temporal_threshold;
   }
 }
 libc {

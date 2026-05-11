@@ -81,7 +81,7 @@ init_cacheinfo (void)
     = cpu_features->non_temporal_threshold;
 
   __x86_memset_non_temporal_threshold
-      = cpu_features->memset_non_temporal_threshold;
+      = __rtld_global_ro_memset_non_temporal_threshold;
 
   __x86_rep_movsb_threshold = cpu_features->rep_movsb_threshold;
   __x86_rep_stosb_threshold = cpu_features->rep_stosb_threshold;

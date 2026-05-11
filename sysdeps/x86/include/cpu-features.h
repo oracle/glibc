@@ -944,8 +944,6 @@ struct cpu_features
   unsigned long int shared_cache_size;
   /* Threshold to use non temporal store in memmove.  */
   unsigned long int non_temporal_threshold;
-  /* Threshold to use non temporal store in memset.  */
-  unsigned long int memset_non_temporal_threshold;
   /* Threshold to use "rep movsb".  */
   unsigned long int rep_movsb_threshold;
   /* Threshold to stop using "rep movsb".  */
@@ -992,6 +990,11 @@ extern const struct cpu_features *_dl_x86_get_cpu_features (void)
    xsave_state_size from struct cpu_features, this includes additional
    registers.  */
 extern unsigned long int _dl_x86_features_tlsdesc_state_size attribute_hidden;
+
+/* Threshold to use non temporal store in memset.  Moved out struct
+   cpu_features to preserve _rtld_global_ro layout.  */
+extern unsigned long int __rtld_global_ro_memset_non_temporal_threshold;
+rtld_hidden_proto (__rtld_global_ro_memset_non_temporal_threshold)
 #endif
 
 #if defined (_LIBC) && !IS_IN (nonlib)

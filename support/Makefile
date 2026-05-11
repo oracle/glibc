@@ -90,7 +90,7 @@ libsupport-routines = \
   support_shared_allocate \
   support_small_stack_thread_attribute \
   support_socket_so_timestamp_time64 \
-  support_stack_alloc \
+  support_spawn_wrap \
   support_stack_alloc \
   support_stat_nanoseconds \
   support_subprocess \
@@ -258,6 +258,11 @@ else
 CFLAGS-support_paths.c += -DHARDCODED_PATHS_IN_TEST=false
 endif
 
+CFLAGS-support_spawn_wrap.c += \
+  '-DRUN_PROGRAM_ENV=$(patsubst %, ELEMENT ("%"), $(run-program-env))' \
+  '-DRTLD_PREFIX=$(patsubst %, ELEMENT ("%"), $(rtld-prefix))' \
+  # CFLAGS-support_spawn_wrap.c
+
 # In support_timespec_check_in_range we may be passed a very tight
 # range for which we should produce a correct result for expected
 # being withing the observed range.  The code uses double internally
@@ -343,6 +348,7 @@ tests = \
   tst-support_quote_string \
   tst-support_readdir \
   tst-support_record_failure \
+  tst-support_spawn_wrap \
   tst-test_compare \
   tst-test_compare_blob \
   tst-test_compare_string \

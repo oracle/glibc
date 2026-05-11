@@ -1165,11 +1165,11 @@ $(objpfx)$(1).generated-makefile: $(objpfx)$(1)
 endef
 endif
 
-postclean-generated += $(objpfx)/dso-sort-tests-1.generated-makefile \
-		       $(objpfx)/dso-sort-tests-2.generated-makefile \
-		       $(objpfx)/dso-sort-tests-all2.generated-makefile \
-		       $(objpfx)/dso-sort-tests-all3.generated-makefile \
-		       $(objpfx)/dso-sort-tests-all4.generated-makefile
+postclean-generated += $(objpfx)dso-sort-tests-1.generated-makefile \
+		       $(objpfx)dso-sort-tests-2.generated-makefile \
+		       $(objpfx)dso-sort-tests-all2.generated-makefile \
+		       $(objpfx)dso-sort-tests-all3.generated-makefile \
+		       $(objpfx)dso-sort-tests-all4.generated-makefile
 
 # Generate from each testcase description file
 ifeq (yes,$(have-tunables))
@@ -2757,7 +2757,7 @@ $(objpfx)tst-ro-dynamic-mod.so: $(objpfx)tst-ro-dynamic-mod.os \
 		-Wl,--script=tst-ro-dynamic-mod.map \
 		$(objpfx)tst-ro-dynamic-mod.os
 
-$(objpfx)tst-rtld-run-static.out: $(objpfx)/ldconfig
+$(objpfx)tst-rtld-run-static.out: $(objpfx)ldconfig
 
 $(objpfx)tst-tls-allocation-failure-static-patched: \
   $(objpfx)tst-tls-allocation-failure-static $(..)scripts/tst-elf-edit.py

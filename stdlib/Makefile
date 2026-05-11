@@ -86,6 +86,7 @@ tests := \
   testmb2 \
   testrand \
   testsort \
+  tst-abs \
   tst-at_quick_exit \
   tst-atexit \
   tst-atof1 \
@@ -173,6 +174,8 @@ LDLIBS-tst-canon-bz26341 = $(shared-thread-library)
 LDLIBS-test-dlclose-exit-race = $(shared-thread-library)
 LDFLAGS-test-dlclose-exit-race = $(LDFLAGS-rdynamic)
 LDLIBS-test-dlclose-exit-race-helper.so = $(libsupport) $(shared-thread-library)
+
+CFLAGS-tst-abs.c += -fno-builtin
 
 ifeq ($(have-cxx-thread_local),yes)
 CFLAGS-tst-quick_exit.o = -std=c++11

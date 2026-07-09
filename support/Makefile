@@ -135,6 +135,7 @@ libsupport-routines = \
   xfchmod \
   xfclose \
   xfdopendir \
+  xfmemopen \
   xfopen \
   xfork \
   xfread \

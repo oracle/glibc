@@ -160,6 +160,7 @@ tests = \
   bug-iconv-trans \
   bug-setlocale1 \
   bug-usesetlocale \
+  tst-bz12701-lc \
   tst-c-utf8-consistency \
   tst-digits \
   tst-iconv-math-trans \

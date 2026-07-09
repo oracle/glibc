@@ -111,13 +111,17 @@ __vswprintf_internal (wchar_t *string, size_t maxlen, const wchar_t *format,
   ret = __vfwprintf_internal ((FILE *) &sf.f._sbf, format, args, mode_flags);
 
   if (sf.f._sbf._f._wide_data->_IO_buf_base == sf.overflow_buf)
-    /* ISO C99 requires swprintf/vswprintf to return an error if the
-       output does not fit in the provided buffer.  */
-    return -1;
+    {
+      /* ISO C99 requires swprintf/vswprintf to return an error if the
+	 output does not fit in the provided buffer.  */
+      _IO_wstrfile_fclose_stack ((FILE *) &sf.f._sbf);
+      return -1;
+    }
 
   /* Terminate the string.  */
   *sf.f._sbf._f._wide_data->_IO_write_ptr = '\0';
 
+  _IO_wstrfile_fclose_stack ((FILE *) &sf.f._sbf);
   return ret;
 }
 

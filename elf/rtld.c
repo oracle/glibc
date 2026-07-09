@@ -52,6 +52,7 @@
 #include <dl-execve.h>
 #include <get-dynamic-info.h>
 #include <dl-audit-check.h>
+#include <dl-find_object.h>
 
 #include <assert.h>
 
@@ -582,6 +583,10 @@ _dl_start (void *arg)
      before ELF_DYNAMIC_RELOCATE.  */
 
   __rtld_malloc_init_stubs ();
+
+  /* Do not use an initializer for these members because it would
+     intefere with __rtld_static_init.  */
+  GLRO (dl_find_object) = &_dl_find_object;
 
   {
 #ifdef DONT_USE_BOOTSTRAP_MAP
@@ -2388,6 +2393,9 @@ dl_main (const ElfW(Phdr) *phdr,
 	  rtld_timer_stop (&relocate_time, start);
 	}
 
+      /* Set up the object lookup structures.  */
+      _dl_find_object_init ();
+
       /* The library defining malloc has already been relocated due to
 	 prelinking.  Resolve the malloc symbols for the dynamic
 	 loader.  */
@@ -2497,6 +2505,9 @@ dl_main (const ElfW(Phdr) *phdr,
 
   if (! prelinked)
     {
+      /* Set up the object lookup structures.  */
+      _dl_find_object_init ();
+
       /* If libc.so was loaded, relocate ld.so against it.  Complete ld.so
 	 initialization with mutex symbols from libc.so and malloc symbols
 	 from the global scope.  */

@@ -41,6 +41,8 @@ libsupport-routines = \
   resolv_response_context_free \
   resolv_test \
   set_fortify_handler \
+  support-arc4random \
+  support-arc4random_uniform \
   support-open-dev-null-range \
   support_become_root \
   support_can_chroot \

@@ -54,6 +54,7 @@ dl-routines = \
   dl-catch \
   dl-close \
   dl-debug \
+  dl-debug-symbols \
   dl-deps \
   dl-exception \
   dl-execstack \
@@ -399,6 +400,7 @@ tests += \
   tst-dlmodcount \
   tst-dlmopen1 \
   tst-dlmopen3 \
+  tst-dlmopen4 \
   tst-dlmopen-dlerror \
   tst-dlmopen-gethostbyname \
   tst-dlmopen-twice \
@@ -1972,6 +1974,8 @@ $(objpfx)tst-dlmopen1.out: $(objpfx)tst-dlmopen1mod.so
 $(objpfx)tst-dlmopen2.out: $(objpfx)tst-dlmopen1mod.so
 
 $(objpfx)tst-dlmopen3.out: $(objpfx)tst-dlmopen1mod.so
+
+$(objpfx)tst-dlmopen4.out: $(objpfx)tst-dlmopen1mod.so
 
 $(objpfx)tst-audit1.out: $(objpfx)tst-auditmod1.so
 tst-audit1-ENV = LD_AUDIT=$(objpfx)tst-auditmod1.so

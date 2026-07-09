@@ -92,3 +92,5 @@ const char support_complocaledir_prefix[] = COMPLOCALEDIR_PATH;
 #else
 # error please -DCOMPLOCALEDIR_PATH=something in the Makefile
 #endif
+
+const bool support_hardcoded_paths_in_test = HARDCODED_PATHS_IN_TEST;

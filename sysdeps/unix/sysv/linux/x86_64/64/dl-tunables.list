@@ -67,3 +67,4 @@ glibc {
 @order glibc.gmon.maxarcs
 # Order of tunables in RHEL 9.5.z
 @order glibc.cpu.prefer_map_32bit_exec
+@order glibc.pthread.stack_hugetlb

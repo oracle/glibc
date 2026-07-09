@@ -811,7 +811,6 @@ modules-names = \
   tst-dl_find_object-mod7 \
   tst-dl_find_object-mod8 \
   tst-dl_find_object-mod9 \
-  tst-dlmopen1mod \
   tst-dlclose-lazy-mod1 \
   tst-dlclose-lazy-mod2 \
   tst-dlmopen-dlerror-mod \
